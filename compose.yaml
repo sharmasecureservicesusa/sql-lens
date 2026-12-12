@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sqllens-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sqllens
+      POSTGRES_PASSWORD: sqllens_secret
+      POSTGRES_DB: sqllens_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - sqllens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sqllens -d sqllens_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sqllens-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://sqllens:sqllens_secret@postgres:5432/sqllens_db
+      SESSION_SECRET: sql_lens_dev_session_secret_32_characters_minimum
+      OWNER_EMAIL: dba@company.local
+      OWNER_PASSWORD: sql_lens_dba_password
+      MODEL_ADAPTER: fixture
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  sqllens_pgdata:
