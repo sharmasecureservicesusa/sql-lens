@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Database, Play, Sparkles, CheckCircle, AlertTriangle, Layers, ArrowRight } from "lucide-react";
+import { Database, Sparkles } from "lucide-react";
 
 export function App() {
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);

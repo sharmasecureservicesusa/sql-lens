@@ -21,6 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: sharmasecureservicesusa/sql-lens:latest
     container_name: sqllens-app
     restart: unless-stopped
     ports:
